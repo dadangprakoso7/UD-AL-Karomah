@@ -117,7 +117,7 @@
                 </button>
             </form>
             <div class="product-grid">
-                @foreach ($products as $product)
+                @forelse ($products as $product)
                     <div class="product-card w-full">
                         @if (str_starts_with($product->image, 'http'))
                             <img src="{{ $product->image }}" alt="{{ $product->name }}"
@@ -163,7 +163,8 @@
                             @endif
                         </div>
                     </div>
-                @endforeach
+                @empty
+                @endforelse
             </div>
 
             <div class="mt-12">
@@ -172,8 +173,8 @@
     </section>
 
     <!-- ==============================
-     Legality Section
-     ============================== -->
+         Legality Section
+         ============================== -->
     <section id="legality" class="legality">
         <div class="legality-card">
             <div class="legality-content">
@@ -202,8 +203,8 @@
     </section>
 
     <!-- ==============================
-     Contact Section
-     ============================== -->
+         Contact Section
+         ============================== -->
     <section id="contact" class="contact">
         <div class="contact-container">
             <div class="section-header">
